@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101611">
+  <title>Blockcraft — Bloxd Texture Lab</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101611;--panel:#19221b;--panel2:#202b22;--line:#344238;--text:#f2f5ee;--muted:#aab5a8;--green:#b7f36b;--lime:#d8ff9b;--orange:#f7b76b}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#2b442a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:28px 24px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:62px}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.02em}.logo{width:37px;height:37px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:#142010;font-size:21px;box-shadow:0 0 30px #b7f36b38}.top a{color:var(--muted);text-decoration:none;font-size:14px}.top a:hover{color:var(--green)}
+    .hero{max-width:760px;margin:0 auto 34px;text-align:center}.eyebrow{color:var(--green);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-.055em;margin:15px 0}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);margin:0;font-size:16px}
+    .workspace{display:grid;grid-template-columns:345px 1fr;gap:18px;align-items:start}.panel{background:linear-gradient(145deg,#1b251e,#171f19);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 50px #0002}.panel h2{font-size:16px;margin:0 0 17px;letter-spacing:-.02em}.field-label{font-size:12px;font-weight:700;color:#dbe4d8;display:block;margin-bottom:8px}.prompt{width:100%;height:104px;resize:vertical;background:#101711;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:12px;outline:none}.prompt:focus{border-color:var(--green);box-shadow:0 0 0 3px #b7f36b20}.hint{font-size:11px;color:var(--muted);margin:7px 0 20px}.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:21px}.preset{border:1px solid var(--line);background:#172019;border-radius:10px;padding:9px 10px;text-align:left;color:var(--text);font-size:12px;transition:.15s}.preset:hover,.preset.active{border-color:var(--green);background:#243322}.preset strong{display:block;font-size:13px;margin-bottom:2px}.preset span{color:var(--muted);font-size:11px}.block-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.block-option{display:flex;align-items:center;gap:8px;background:#121a14;border:1px solid #2e3b31;border-radius:9px;padding:8px;font-size:12px;color:#dce5d8}.block-option input{accent-color:var(--green)}.block-swatch{height:20px;width:20px;border-radius:5px;border:1px solid #ffffff25}.generate{width:100%;border:0;border-radius:11px;padding:12px 15px;background:var(--green);color:#182312;font-weight:850;margin-top:21px;box-shadow:0 6px 22px #b7f36b20}.generate:hover{background:var(--lime);transform:translateY(-1px)}.status{height:18px;text-align:center;font-size:11px;color:var(--muted);margin-top:8px}
+    .preview-panel{min-height:460px}.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.preview-head h2{margin:0}.tag{border:1px solid var(--line);color:var(--muted);font-size:11px;border-radius:99px;padding:5px 9px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{background:#121a14;border:1px solid #2e3b31;border-radius:12px;padding:10px;overflow:hidden}.tile-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:9px}.tile-top small{font-weight:500;color:var(--muted);font-size:10px}.texture-wrap{aspect-ratio:1;background:conic-gradient(#202b22 25%,#182119 0 50%,#202b22 0 75%,#182119 0) 0 0/24px 24px;border-radius:8px;display:grid;place-items:center;overflow:hidden}.texture-wrap canvas{width:100%;height:100%;image-rendering:pixelated}.empty{height:320px;display:grid;place-items:center;text-align:center;color:var(--muted)}.empty div{max-width:300px}.empty-icon{font-size:42px;margin-bottom:10px}.empty b{display:block;color:#e5eee1;margin-bottom:4px}.footer{color:#7f8e7e;text-align:center;font-size:11px;margin-top:25px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#e5ffd1;color:#182312;border-radius:10px;padding:10px 15px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.workspace{grid-template-columns:1fr}.top{margin-bottom:42px}.preview-panel{min-height:0}}@media(max-width:480px){.shell{padding:18px 14px 40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:17px}.hero p{font-size:14px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div class="brand"><div class="logo">▧</div><span>BLOCKCRAFT <span style="color:var(--muted);font-weight:500">/ TEXTURE LAB</span></span></div><a href="https://github.com/Bloxdy/texture-packs" target="_blank" rel="noreferrer">Pack format reference ↗</a></header>
+    <section class="hero"><div class="eyebrow">A tiny texture-pack playground</div><h1>Your world, <span>your style.</span></h1><p>Describe a vibe, pick a style, and cook up a set of block textures to preview and download.</p></section>
+    <section class="workspace">
+      <aside class="panel">
+        <h2>Make your pack</h2>
+        <label class="field-label" for="prompt">What should it look like?</label>
+        <textarea class="prompt" id="prompt" placeholder="e.g. mossy forest ruins with warm golden details"></textarea>
+        <p class="hint">Your prompt influences the palette in this local demo. No AI service required.</p>
+        <div class="field-label">Choose a style</div>
+        <div class="presets" id="presets">
+          <button class="preset active" data-style="natural"><strong>🌿 Natural</strong><span>Soft, earthy colors</span></button>
+          <button class="preset" data-style="neon"><strong>⚡ Neon</strong><span>Bright and punchy</span></button>
+          <button class="preset" data-style="candy"><strong>🍬 Candy</strong><span>Sweet pastel world</span></button>
+          <button class="preset" data-style="ember"><strong>🔥 Ember</strong><span>Warm, fiery tones</span></button>
+        </div>
+        <div class="field-label">Choose blocks</div>
+        <div class="block-list" id="block-list"></div>
+        <button class="generate" id="generate">✦ Generate textures</button>
+        <div class="status" id="status" aria-live="polite"></div>
+      </aside>
+      <section class="panel preview-panel">
+        <div class="preview-head"><h2>Your texture preview</h2><span class="tag" id="count-tag">0 textures</span></div>
+        <div id="preview" class="empty"><div><div class="empty-icon">▦</div><b>Your canvas is waiting</b>Choose a few blocks and generate your first texture set.</div></div>
+        <button id="download" class="generate" style="display:none;margin-top:16px">↓ Download texture pack (.zip)</button>
+      </section>
+    </section>
+    <div class="footer">Prototype texture patterns are generated in your browser and are not official Bloxd.io assets.</div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  const blocks = [
+    {id:'grass',name:'Grass',base:'#659b49',swatch:'linear-gradient(135deg,#83b85a,#426c36)'},
+    {id:'dirt',name:'Dirt',base:'#8c6140',swatch:'linear-gradient(135deg,#aa7952,#69472f)'},
+    {id:'stone',name:'Stone',base:'#858982',swatch:'linear-gradient(135deg,#b2b5ae,#62665f)'},
+    {id:'wood',name:'Wood',base:'#a87548',swatch:'linear-gradient(135deg,#c9945d,#704527)'},
+    {id:'leaves',name:'Leaves',base:'#477b4a',swatch:'linear-gradient(135deg,#79a95f,#295438)'},
+    {id:'sand',name:'Sand',base:'#d6c184',swatch:'linear-gradient(135deg,#f0d99a,#b39b60)'},
+    {id:'water',name:'Water',base:'#458cae',swatch:'linear-gradient(135deg,#74c2d5,#28658c)'},
+    {id:'brick',name:'Brick',base:'#a44f40',swatch:'linear-gradient(135deg,#cc7560,#79372f)'}
+  ];
+  const palettes = {
+    natural:['#6d9d4c','#967252','#888b83','#b77e4c','#4d8050','#d3bf83','#4689a8','#a55143'],
+    neon:['#65e66b','#7847d8','#a5f1ff','#ff4dd8','#45f1a4','#f4e84d','#25caff','#ff633d'],
+    candy:['#9bdc91','#cb9b83','#b3c5e0','#dda0cf','#76c9a1','#f6d5a3','#8bcdeb','#f09d9d'],
+    ember:['#8e9c42','#a35a38','#716e6c','#bb6030','#586d35','#d8a34c','#367f8a','#a5382d']
+  };
+  let style='natural', generated=[];
+  const $=s=>document.querySelector(s);
+  const list=$('#block-list');
+  list.innerHTML=blocks.map((b,i)=>`<label class="block-option"><input type="checkbox" value="${b.id}" ${i<6?'checked':''}><span class="block-swatch" style="background:${b.swatch}"></span>${b.name}</label>`).join('');
+  document.querySelectorAll('.preset').forEach(button=>button.addEventListener('click',()=>{
+    document.querySelectorAll('.preset').forEach(b=>b.classList.remove('active'));
+    button.classList.add('active'); style=button.dataset.style;
+  }));
+  const hexRgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+  const rgbHex=(r,g,b)=>'#'+[r,g,b].map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join('');
+  function hashText(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+  function paint(block, index, prompt){
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=32;
+    const c=canvas.getContext('2d'), random=rng(hashText(prompt+'|'+style+'|'+block.id));
+    let color=palettes[style][index], [r,g,b]=hexRgb(color);
+    // Use words in the description as a deterministic, browser-local color variation.
+    const shift=(hashText(prompt+block.id)%37)-18;r+=shift;g+=shift;b+=shift;
+    c.fillStyle=rgbHex(r,g,b);c.fillRect(0,0,32,32);
+    for(let i=0;i<115;i++){
+      const x=Math.floor(random()*32),y=Math.floor(random()*32),size=1+Math.floor(random()*5),delta=(random()-.5)*66;
+      c.fillStyle=rgbHex(r+delta,g+delta,b+delta);c.globalAlpha=.22+random()*.4;c.fillRect(x,y,size,size);
+    }
+    c.globalAlpha=1;
+    if(block.id==='grass'||block.id==='leaves')for(let i=0;i<15;i++){c.fillStyle='rgba(220,255,170,.55)';c.fillRect(Math.floor(random()*32),Math.floor(random()*32),1,2)}
+    if(block.id==='wood')for(let y=4;y<32;y+=8){c.fillStyle='rgba(50,27,12,.23)';c.fillRect(0,y,32,1)}
+    if(block.id==='brick')for(let y=0;y<32;y+=8){c.fillStyle='rgba(42,20,18,.45)';c.fillRect(0,y,32,1);for(let x=(y%16?0:8);x<32;x+=16)c.fillRect(x,y,1,8)}
+    return canvas;
+  }
+  function makePreview(){
+    const prompt=$('#prompt').value.trim()||'my custom world';
+    const selected=[...document.querySelectorAll('#block-list input:checked')].map(input=>blocks.find(b=>b.id===input.value));
+    if(!selected.length){$('#status').textContent='Select at least one block first.';return}
+    generated=selected.map(block=>({block,canvas:paint(block,blocks.indexOf(block),prompt)}));
+    $('#preview').className='grid';$('#preview').innerHTML='';
+    generated.forEach(({block,canvas})=>{const tile=document.createElement('article');tile.className='tile';const top=document.createElement('div');top.className='tile-top';top.innerHTML=`<span>${block.name}</span><small>32 × 32 px</small>`;const wrap=document.createElement('div');wrap.className='texture-wrap';wrap.append(canvas);tile.append(top,wrap);$('#preview').append(tile)});
+    $('#count-tag').textContent=`${generated.length} texture${generated.length===1?'':'s'}`;$('#download').style.display='block';$('#status').textContent='Textures ready — download your pack below.';
+  }
+  $('#generate').addEventListener('click',makePreview);
+  $('#download').addEventListener('click',async()=>{
+    if(!generated.length)return;
+    $('#status').textContent='Preparing ZIP…';
+    const files=[];
+    for(const {block,canvas} of generated){const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));files.push({name:`textures/${block.id}.png`,data:new Uint8Array(await blob.arrayBuffer())})}
+    const readme=`# ${$('#prompt').value.trim()||'My Bloxd Texture Pack'}\n\nGenerated with Blockcraft Texture Lab.\nStyle: ${style}\n\nThis prototype exports 32×32 PNG textures. Check Bloxd.io's current texture pack instructions before importing.\n`;
+    files.push({name:'README.txt',data:new TextEncoder().encode(readme)});
+    const zip=makeZip(files);const url=URL.createObjectURL(new Blob([zip],{type:'application/zip'}));const a=document.createElement('a');a.href=url;a.download='blockcraft-texture-pack.zip';a.click();URL.revokeObjectURL(url);$('#status').textContent='Your ZIP is ready.';showToast('Texture pack downloaded');
+  });
+  function crc32(bytes){let crc=-1;for(const byte of bytes){crc^=byte;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}return(crc^-1)>>>0}
+  function makeZip(files){
+    const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;
+    const u16=(v)=>[v&255,(v>>>8)&255],u32=(v)=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+    for(const file of files){const name=enc.encode(file.name),data=file.data,crc=crc32(data);
+      const local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...name,...data]);locals.push(local);
+      centrals.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...name]));offset+=local.length;
+    }
+    const centralSize=centrals.reduce((n,a)=>n+a.length,0),end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(centralSize),...u32(offset),...u16(0)]);
+    const all=[...locals,...centrals,end],result=new Uint8Array(all.reduce((n,a)=>n+a.length,0));let pos=0;for(const part of all){result.set(part,pos);pos+=part.length}return result;
+  }
+  function showToast(message){const toast=$('#toast');toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)}
+})();
+</script>
+</body>
+</html>
